@@ -1,0 +1,3 @@
+# Visual Studio project files use Windows line endings
+*.sln    text eol=crlf
+*.pyproj text eol=crlf
