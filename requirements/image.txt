@@ -1,0 +1,4 @@
+# Image detection
+pillow>=10.0
+# OpenCV 5 no longer ships the face detector file, so stay on 4.x
+opencv-python>=4.8,<5
