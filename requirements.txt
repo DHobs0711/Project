@@ -1,0 +1,6 @@
+# Everything needed to run the checker:
+#   pip install -r requirements.txt
+-r requirements/core.txt
+-r requirements/image.txt
+-r requirements/audio.txt
+-r requirements/gui.txt
