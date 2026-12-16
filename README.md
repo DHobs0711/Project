@@ -7,7 +7,7 @@ Checks images and audio for signs of deepfakes and gives a likelihood from
 - **Audio:** a wav2vec2 model spots AI and cloned voices, and a splice check
   looks for signs a recording was cut and joined.
 
-Both models come from Hugging Face and can be fine-tuned on your own examples.
+Both models come from Hugging Face.
 
 ## Setup
 
@@ -18,17 +18,6 @@ Both models come from Hugging Face and can be fine-tuned on your own examples.
 
 The first check downloads the two models (a few hundred MB). After that they
 work offline.
-
-## Checking files
-
-Press **F5** to open the window, then drag in an image or audio file.
-
-Or from the terminal:
-
-```bash
-python check.py photo.jpg voice.wav    # specific files
-python check.py some_folder            # every image and audio file inside
-```
 
 ## How the score works
 
@@ -47,8 +36,7 @@ python check.py some_folder            # every image and audio file inside
 
 ## Datasets
 
-Use these only once your ethics clearance covers them. You accept each
-licence and download the dataset yourself.
+These are the datasets i have chose to develop my model after I have ethical clearance
 
 | Dataset | For | Who's in it | Licence |
 |---|---|---|---|
@@ -59,17 +47,6 @@ licence and download the dataset yourself.
 The people in FFHQ's photos shared them under Creative Commons but didn't
 agree to be in a face dataset. NVIDIA removes photos on request.
 
-Import a dataset by pointing at the folder you unzipped it into:
-
-```bash
-python -m training.import_140k D:/140k
-python -m training.import_asvspoof D:/LA
-python -m training.import_dfdc D:/dfdc --per-class 0    # test only
-```
-
-Each importer takes an even mix of real and fake files for training
-(`data/image`, `data/audio`) and holds a separate set back for testing
-(`data/benchmark/`). Nothing is in both.
 
 ## Training and measuring accuracy
 
@@ -81,7 +58,7 @@ python -m training.benchmark image     # accuracy after
 
 Use `audio` / `train_audio` for audio. Fine-tuning saves the new model to
 `my_models/` only if it does better than before, and the checker uses it
-automatically. Training is much faster with an NVIDIA GPU.
+automatically.
 
 The benchmark reports how often the checker is right, how many fakes it
 catches, how many real files it wrongly flags, and AUC (1.0 is perfect, 0.5 is
