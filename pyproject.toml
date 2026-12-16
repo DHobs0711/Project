@@ -1,0 +1,10 @@
+[project]
+name = "deepfake-checker"
+version = "0.1.0"
+description = "Checks images and audio for deepfakes and gives a 1-99% likelihood"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

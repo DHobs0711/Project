@@ -1,0 +1,2 @@
+# Tools for running the tests
+pytest>=7.4
